@@ -12,4 +12,4 @@ Pour vérifier les manipulations précédentes, on peut aller naviguer sur l'adr
 Afin d'installer l'hyperviseur vmware ESXi, nous avons besoin d'un fichier ISO ESXi. Nous devions le télécharger via le dossier cours-profs qui n'était pas accessible. C'est pourquoi nous avons reçu une clé USB contenant le fichier.
 
 ## Installer deux VMs Centos 7 sur l'hyperviseur
-Nous avons besoin d'un VM servant de client et d'une VM servant de serveur. Le client n'a pas de configuration spécifique contrairement 
+Nous avons besoin d'un VM servant de client et d'une VM servant de serveur. Pour définir quelle machine va servir de client et quelle machine va servir de serveur, on doit installer des packages. Les packages à installer pour le serveur sont apaches, 
