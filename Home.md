@@ -5,3 +5,4 @@
 ## Contributeurs : 
 * Louis Guiot
 * Mathieu Leclercq
+* Logan Carlier
