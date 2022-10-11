@@ -33,12 +33,19 @@ Une fois le redémarrage fait, cette page s'affiche avec une adresse IP permetta
 ## Accéder au vmware de l'ESXi
 
 Pour accéder au vmware de l'ESXi, nous de vons nous rendre à l'adresse IP indiquée sur la page du point précédent et s'y connecter.
+![image](https://user-images.githubusercontent.com/75644069/195023543-ed1a6921-ccca-44e8-9657-cff6d9fcccf5.png)
+
 
 ## Créer deux machines virtuelles
-Nous avons besoin de deux machines virtuelles. Pour les créer il faut se rendre sur l'onglet "Machines virtuelles" et ensuite cliquer sur "Créer/Enregistrer un machine virtuelle". On a après accès à une page sur laquelle il faut indiquer un nom, un OS (linux) et un disque dur.
+Nous avons besoin de deux machines virtuelles. Pour les créer il faut se rendre sur l'onglet "Machines virtuelles" et ensuite cliquer sur "Créer/Enregistrer un machine virtuelle". 
+![image](https://user-images.githubusercontent.com/75644069/195023643-7f9b19eb-fa4d-410a-a28e-d90776b6a635.png)
+
+On a après accès à une page sur laquelle il faut indiquer un nom, un OS (linux) et un disque dur.
 
 ## Installer deux VMs Centos 7 sur l'hyperviseur
 On doit ensuite lancer les machines virtuelles afin d'y installer centos 7.
+![image](https://user-images.githubusercontent.com/75644069/195038010-72fcf438-6560-4786-8637-1da6e4ab93d9.png)
+
 
 ## Installation des packages requis
 Nous avons besoin d'un VM servant de client et d'une VM servant de serveur. Pour définir quelle machine va servir de client et quelle machine va servir de serveur, on doit installer des packages. Les packages à installer sur le client sont net-tools, bind-utils, traceroute, nano. Pour le serveur on doit ces mêmes packages mais aussi le package apache.
