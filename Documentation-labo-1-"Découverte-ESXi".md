@@ -48,7 +48,7 @@ On doit ensuite lancer les machines virtuelles afin d'y installer centos 7.
 
 
 ## Installation des packages requis
-Nous avons besoin d'un VM servant de client et d'une VM servant de serveur. Pour définir quelle machine va servir de client et quelle machine va servir de serveur, on doit installer des packages. Les packages à installer sur le client sont net-tools, bind-utils, traceroute, nano. Pour le serveur on doit ces mêmes packages mais aussi le package apache.
+Nous avons besoin d'un VM servant de client et d'une VM servant de serveur. Pour définir quelle machine va servir de client et quelle machine va servir de serveur, on doit installer des packages. Le package à installer sur le client est lynx. Pour le serveur on doit installer le package httpd.
 
 ## Configurer le vswitch
 La configuration du vswitch se fait depuis l'onglet Mise en réseau puis via "Ajouter un groupe de ports". Il suffit ensuite de configurer les ports avec un nom et un ID. Il faut ensuite compléter les configurations des vms avec le nom de leur port respectif.
