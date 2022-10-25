@@ -81,11 +81,13 @@ Pourquoi les templates n'ont pas été utilisé dans ce cas
 fonctions dépendent de vMotion, de quoi s'agit il?
 
 * DRS (Distributed Ressource Scheduler) : système de déplacement proactif des machines (il déplace les machines virtuelles pour que les hôtes soient à 50% d'utilisation chacun)
-* HA (High Availability) : Moyen qui si un hôte se shut down, toutes les machines virtuelles vont être déplacées vers le 2ième hôte
+* HA (High Availability) : Moyen qui si un hôte (ESXi) se shut down, toutes les machines virtuelles vont être déplacées vers le 2ième hôte
 * VMotion permet de transférer une machine virtuelle fonctionnelle sur un ESXi vers un autre ESXi sans interrompre son fonctionnement
 
 ## Source : 
 
-HA : (https://www.vmware.com/products/vsphere/high-availability.html)
-DRS : (https://docs.ovh.com/fr/private-cloud/vmware-drs-distributed-ressource-scheduler-new/)
-VMotion : (http://www-igm.univ-mlv.fr/~dr/XPOSE2010/Virtualisation_concepts_et_comparaison/vmotion.html#:~:text=VMotion%20est%20un%20service%20qui,sans%20aucune%20interruption%20de%20service.)
+HA : https://www.vmware.com/products/vsphere/high-availability.html
+
+DRS : https://docs.ovh.com/fr/private-cloud/vmware-drs-distributed-ressource-scheduler-new/
+
+VMotion : http://www-igm.univ-mlv.fr/~dr/XPOSE2010/Virtualisation_concepts_et_comparaison/vmotion.html#:~:text=VMotion%20est%20un%20service%20qui,sans%20aucune%20interruption%20de%20service.
