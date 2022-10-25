@@ -22,7 +22,9 @@ Les différentes options qui doivent être choisies lors de la création des ESX
 ![image](https://user-images.githubusercontent.com/75644069/197738450-be1eaf94-a324-4ed4-b75f-47728af3d321.png)
 * le datastore vsanDatastore
 ![image](https://user-images.githubusercontent.com/75644069/197738657-65e10184-0b3d-4d0d-80ef-200213d99605.png)
+* compatibilité avec les hôtes de l'environnement
 ![image](https://user-images.githubusercontent.com/75644069/197744635-3be024de-6080-47d9-9110-676ae8796520.png)
+* le système d'exploitation de la machine virtuelle
 ![image](https://user-images.githubusercontent.com/75644069/197744657-624c43f5-c06a-44bc-ac28-e7638cacd025.png)
 
 ## 3) Modifier les paramètres réseaux
