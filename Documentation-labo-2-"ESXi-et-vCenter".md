@@ -97,3 +97,12 @@ HA : https://www.vmware.com/products/vsphere/high-availability.html
 DRS : https://docs.ovh.com/fr/private-cloud/vmware-drs-distributed-ressource-scheduler-new/
 
 VMotion : http://www-igm.univ-mlv.fr/~dr/XPOSE2010/Virtualisation_concepts_et_comparaison/vmotion.html#:~:text=VMotion%20est%20un%20service%20qui,sans%20aucune%20interruption%20de%20service.
+
+Clone : 
+
+* https://docs.vmware.com/fr/VMware-vSphere/7.0/com.vmware.vsphere.vm_admin.doc/GUID-1E185A80-0B97-4B46-A32B-3EF8F309BEED.html
+* https://www.malekal.com/virtualbox-cloner-une-machine-virtuelle/
+Template : 
+
+* https://www.ibm.com/docs/en/spfve/8.1.0?topic=vms-vm-templates-vapps-in-vsphere-environment
+* https://www.techtarget.com/searchvmware/definition/VMware-template
