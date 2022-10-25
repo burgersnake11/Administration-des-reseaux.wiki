@@ -72,3 +72,15 @@ On peut ensuite valider l'ajout de l'ESX.
 Il faut refaire de même pour le deuxième ESX. 
 
 
+## Questions : 
+
+1. Quelle est la différence entre le clone de machines et les templates dans vcenter?
+Pourquoi les templates n'ont pas été utilisé dans ce cas
+
+2. Qu'est ce que les fonctionnalités DRS et HA que vous avez activé. Ces deux
+fonctions dépendent de vMotion, de quoi s'agit il?
+
+* DRS : système de déplacement proactif des machines (il déplace les machines virtuelles pour que les hôtes soient à 50% d'utilisation chacun)
+* HA : Moyen qui si un hôte se shut down, toutes les machines virtuelles vont être déplacées vers le 2ième hôte
+* VMotion est un service qui permet de transférer une machine virtuelle lancée d'un serveur ESX vers un autre sans aucune interruption de service.
+
