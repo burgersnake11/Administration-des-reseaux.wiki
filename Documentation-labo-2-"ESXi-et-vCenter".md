@@ -77,7 +77,7 @@ Il faut refaire de même pour le deuxième ESX.
 1. Quelle est la différence entre le clone de machines et les templates dans vcenter?
 Pourquoi les templates n'ont pas été utilisé dans ce cas
 
-* Un clone d’un machine virtuelle est une copie exacte de cette dernière qui fonctionne indépendamment. 
+* Un clone d’une machine virtuelle est une copie exacte de cette dernière qui fonctionne indépendamment. 
 * Un template d’une machine virtuelle est une image de la VM mais qui ne fonctionne pas indépendamment de cette dernière.
 
 Les techniques sont similaires mais ne sont pas utilisées dans les mêmes situations. Les clones, étant donné qu’elles sont totalement indépendantes de leur machine parente, vont être utilisées pour des tâches comme des tests pour ne pas influencé la machine parente. Les templates, quant à eux, vont être utilisés pour déployés d’autres machines virtuelles en grande quantité.
