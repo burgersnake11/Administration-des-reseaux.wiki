@@ -1,0 +1,61 @@
+## 1) Connexion à l'interface web de vCenter
+
+Pour se connecter à vCenter, il faut tout d'abord activer le vpn. Pour se faire nous devons cliquer sur l'icone open vpn et rentrer les identifiants de connexion.install
+![image](https://user-images.githubusercontent.com/75644069/197733377-13d6a1df-8fdb-4b25-896a-7cff1cb02dc6.png)
+![image](https://user-images.githubusercontent.com/75644069/197734005-94ccb34e-d12e-4802-8b5e-e0ca65c0ee84.png)
+![image](https://user-images.githubusercontent.com/75644069/197734120-e9ffbdbd-2151-47db-a7cf-41254090abc5.png)
+
+Il faut ensuite se rendre à l'adresse "https://vcenter.ephec-ti.lab" et y rentrer les mêmes identifiants que pour le VPN.
+
+## 2) Installer des ESX
+
+Ensuite nous devons installer deux ESX par groupe. Ces ESX doivent être installer avec l'iso situé sur la banque de données vsanDataStore.
+![image](https://user-images.githubusercontent.com/75644069/197737321-93a925f7-ebd1-4efb-bcef-b21de320f498.png)
+
+La convention de nommage doit être : "ESX-<#demi-classe>.<# groupe>-<#ESX (1 ou 2)>"
+
+Les différentes options qui doivent être choisies lors de la création des ESX sont : 
+* le port group Infrastructure
+* le dossier 'Students'
+![image](https://user-images.githubusercontent.com/75644069/197737861-8b5f9028-031e-4544-8a87-5aed40deface.png)
+* le cluster infra-Stu
+![image](https://user-images.githubusercontent.com/75644069/197738450-be1eaf94-a324-4ed4-b75f-47728af3d321.png)
+* le datastore vsanDatastore
+![image](https://user-images.githubusercontent.com/75644069/197738657-65e10184-0b3d-4d0d-80ef-200213d99605.png)
+
+## 3) Modifier les paramètres réseaux
+
+Via la console, les paramètres réseaux doivent être changés afin qu'ils soient configurés avec la bonne configuration réseau :  
+* l'adresse Ip fournie dans le fichier “Adressage ESX”
+* Le masque est 255.255.255.0
+* La gateway est 10.128.2.1
+
+![image](https://user-images.githubusercontent.com/75644069/197741241-1508744f-dbaf-48cb-80b4-8a26efc93027.png)
+
+Pour tester la connectivité, on peut faire un ping vers la gateway.
+
+## 4) Créer un cluster
+
+Dans notre datacenter attribué, nous devons créer notre cluster. Pour ce faire, il suffit de faire clique droit et "créer un cluster". 
+La convention de nommage doit être : "cluster-<# demi-classe>.<# groupe>"
+
+Les options suivantes doivent être activées pour la suite des labos : 
+* vSphere DRS
+* vSphere HA
+![image](https://user-images.githubusercontent.com/75644069/197742220-49b0a706-7097-4af4-8464-e111d5450ed0.png)
+![image](https://user-images.githubusercontent.com/75644069/197742458-230a55ab-13e1-4fd4-b969-c7e117811b07.png)
+
+## 5) Ajouter les ESX dans le cluster
+
+Il faut ensuite ajouter les ESX dans le cluster. Il faut sélectionner "ajouter un hôte" et rentrer les bonnes informations.
+![image](https://user-images.githubusercontent.com/75644069/197742935-5b48f280-ea49-4e6d-8efd-3d0dacf84357.png)
+
+C'est possible qu'une alerte de sécurité soit déclenchée. Il suffit de l'ignorer.
+![image](https://user-images.githubusercontent.com/75644069/197743281-76a63f46-4dfb-422e-8319-1d7e631b24ef.png)
+
+On peut ensuite valider l'ajout de l'ESX.
+![image](https://user-images.githubusercontent.com/75644069/197743363-067d0291-e26b-422f-867d-c9b352132ddb.png)
+
+Il faut refaire de même pour le deuxième ESX. 
+
+
