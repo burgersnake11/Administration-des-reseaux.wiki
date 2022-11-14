@@ -74,7 +74,7 @@ La configuration du volume est la suivante :
 * Dans le menu déroulant sous LUN RPM, Choisisser 10000 
 ![image](https://user-images.githubusercontent.com/75644069/201149736-80f1bacb-d92b-4397-acbc-ec18e3464898.png)
 
-## Lier le volume au point d’entrée et paramètres d’authentification via votre target
+## 6. Lier le volume au point d’entrée et paramètres d’authentification via votre target
 
 Pour se faire, il faut se rendre sur l'onglet sharing puis ISCSI et accéder à la fenêtre "Assossiated targets".
 
