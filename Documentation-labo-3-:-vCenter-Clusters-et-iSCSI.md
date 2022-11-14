@@ -92,7 +92,7 @@ La configuration du target associé est la suivante :
 
 ## Se connecter à vCenter
 
-https://github.com/burgersnake11/Administration-des-reseaux/wiki/Connexion-à-vCenter
+[Documentation permettant de se connecter à vCenter](https://github.com/burgersnake11/Administration-des-reseaux/wiki/Connexion-à-vCenter)
 
 ## Monter le LUN pour chacun des hôtes
 
@@ -153,7 +153,7 @@ Une fois toutes les étapes précédentes réalisées, vous avez un cluster ESX 
 
 Pour vérifier le bon fonctionnement de l'infrastructure: 
 1.  Créer une machine virtuelle
-https://github.com/burgersnake11/Administration-des-reseaux/wiki/Créer-une-machine-virtuelle
+[Documentation permettant de créer un machine virtuelle](https://github.com/burgersnake11/Administration-des-reseaux/wiki/Créer-une-machine-virtuelle)
 
 2. Migrer la sur l'autre hôte
 
