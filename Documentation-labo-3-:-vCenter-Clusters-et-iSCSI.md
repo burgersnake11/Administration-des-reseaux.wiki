@@ -147,9 +147,33 @@ Pour se faire, dans le menu "Configurer" de l'adaptateur, cliquer sur "Adaptateu
 Une fois sur le menu rajouter vMotion à la liste des services activés.
 ![image](https://user-images.githubusercontent.com/75644069/201694259-74c0c2a4-dd32-4d87-9934-eb608f1627b6.png)
 
+# Validation
 
+Une fois toutes les étapes précédentes réalisées, vous avez un cluster ESX avec un espace de stockage partagé ainsi que la possibilité de déplacer des machines virtuelles entre des hôtes grâce à vMotion.
 
+Pour vérifier le bon fonctionnement de l'infrastructure: 
+1.  Créer une machine virtuelle
+https://github.com/burgersnake11/Administration-des-reseaux/wiki/Créer-une-machine-virtuelle
 
+2. Migrer la sur l'autre hôte
+
+Pour se faire, faites un clique droit sur la machine virtuelle et cliquer sur "Migrer"
+![image](https://user-images.githubusercontent.com/75644069/201698662-f3c4b387-b94e-422a-b950-6274f27928ec.png)
+
+La configuration est la suivante : 
+* Le type de migration est "Modifier uniquement la ressource de calcul"
+![image](https://user-images.githubusercontent.com/75644069/201698924-13508de6-5d06-4bef-a0c3-a9f637d82c67.png)
+* Choisissez l'autre hôte
+![image](https://user-images.githubusercontent.com/75644069/201699021-e66a980d-d7a2-4d1e-a3d3-6d68fabfa171.png)
+* Les options de la page "Sélectionnez les réseaux" sont celles par défauts
+![image](https://user-images.githubusercontent.com/75644069/201699191-5b79c1fb-f961-423e-81c3-c6729137fe9c.png)
+* Cliquer sur "Terminer"
+![image](https://user-images.githubusercontent.com/75644069/201699304-b2cb0061-a78e-42c5-a5c8-2fe7883a467f.png)
+
+Si tout s'est bien passé, l'hôte de la machine virtuelle a changé.
+
+![image](https://user-images.githubusercontent.com/75644069/201699620-459337c6-839b-43ec-8e71-f7551885f979.png)
+![image](https://user-images.githubusercontent.com/75644069/201699636-fcec46d5-a8f1-4010-836f-fcf06e978490.png)
 
  
 
