@@ -90,6 +90,70 @@ La configuration du target associé est la suivante :
 
 # Configurer les hôtes
 
+## Se connecter à vCenter
+
+https://github.com/burgersnake11/Administration-des-reseaux/wiki/Connexion-à-vCenter
+
+## Monter le LUN pour chacun des hôtes
+
+1. Pour se faire, il faut se rendre dans le menu des hôtes dans l'onglet "configurer", puis dans la partie "stockage" cliquer sur "adaptateur de stockage".  
+![image](https://user-images.githubusercontent.com/75644069/201688129-581e31d2-5bb1-4960-a7b2-e2fbf5113bfb.png)
+Une fois cette onglet, il faut cliquer sur "ajouter un adaptateur logiciel".
+![image](https://user-images.githubusercontent.com/75644069/201688151-ce718c9c-d5b6-4a83-8c9c-8e08af3c3afe.png)
+
+Un nouvel adaptateur a maintenant été ajouté à la liste et il faut le configurer. Pour se faire, cliquer sur l'adaptateur récemment ajouté pour accéder au menu situé sur le bas de l'écran. 
+
+2. Ouvrer le menu "Propriétés"
+![image](https://user-images.githubusercontent.com/75644069/201690111-d773b5f0-01e0-4246-9cee-abf0ed214f8c.png)
+La configuration est la suivante : 
+* La méthode d'authentification "Unidirectional CHAP"
+* La combinaison user/password est celle configurée au point précédent.
+![image](https://user-images.githubusercontent.com/75644069/201690015-2f7947e1-a48d-4966-aeee-53bafb8464d7.png)
+
+3. Ouvrer le menu "Découverte dynamique"
+
+Pour se faire cliquer sur l'adaptateur et ensuite sur l'onglet "Découverte dynamique".
+![image](https://user-images.githubusercontent.com/75644069/201690909-cf99e799-6a24-4ef4-be9a-636a31022cfd.png)
+
+La configuration est la suivante : 
+* Le serveur iSCSI est le serveur TrueNas précédemment créé.
+* Le port est celui par défaut
+* Cocher la dernière option 
+![image](https://user-images.githubusercontent.com/75644069/201691051-727c3989-df19-4cf5-ba3a-4aa6451deab2.png)
+
+Pour vérifier la bonne réalisation des manipulations, vous pouvez aller voir si les disques ont été correctement découverts dans l'onglet "périphériques"
+![image](https://user-images.githubusercontent.com/75644069/201692120-96f5ce7a-d409-4ca5-8e63-cd1b792d9667.png)
+
+## Créer un nouveau datastore avec le LUN configurer à l'étape précédente pour le première hôte.
+
+Pour se faire, cliquer sur le bouton "Actions" puis rendez vous sur le menu "Stockage" et cliquer sur "Nouvelle banque de données".
+![image](https://user-images.githubusercontent.com/75644069/201692854-8cd9ff4f-e536-4af7-a545-2c6d9cf0c4f0.png)
+
+La configuration est la suivante : 
+* Le type de la banque de données est VMFS 
+![image](https://user-images.githubusercontent.com/75644069/201692922-1df09227-d429-4af8-9335-1e5be1fc1668.png)
+* Le périphérique est le disque précédemment créé avec le bon LUN ID 
+![image](https://user-images.githubusercontent.com/75644069/201693190-70ac54eb-8c77-48f7-8c71-4533a0bc2145.png)
+* Le reste des options restent celles par défauts 
+![image](https://user-images.githubusercontent.com/75644069/201693315-ed3b105d-4f38-420e-a04f-ced82f34a168.png)
+![image](https://user-images.githubusercontent.com/75644069/201693331-52986f0d-1e84-4180-a416-40fdbb2a18ea.png)
+![image](https://user-images.githubusercontent.com/75644069/201693356-64467fa7-1a5d-414e-9c90-bcde8a259a4c.png)
+
+## Configurer vMotion pour chacun des hôtes
+
+Pour se faire, dans le menu "Configurer" de l'adaptateur, cliquer sur "Adaptateur VMkernel" et cliquer sur l'adaptateur affiché.
+![image](https://user-images.githubusercontent.com/75644069/201694093-9262982a-c502-42d5-ab2c-dc00267ededf.png)
+
+Une fois sur le menu rajouter vMotion à la liste des services activés.
+![image](https://user-images.githubusercontent.com/75644069/201694259-74c0c2a4-dd32-4d87-9934-eb608f1627b6.png)
+
+
+
+
+
+ 
+
+
 
 
 
