@@ -176,10 +176,48 @@ Si tout s'est bien passé, l'hôte de la machine virtuelle a changé.
 ![image](https://user-images.githubusercontent.com/75644069/201699636-fcec46d5-a8f1-4010-836f-fcf06e978490.png)
 
  
+# Synthèse des concepts iSCSI
 
+Un iSCSI (Internet Small Computer System Interface) est protocole de la couche transport qui fonctionne sur un réseau TCP/IP. Ce protocole permet l'utilisation de stockage distant de la même manière qu'un stockage local. En effet, iSCSI permet le transfert de donnée entre un initiateur iSCSI (client faisant les requêtes SCSI) et la cible iSCSI (dispositifs de stockage).
+Ce protocole est utilisé pour que plusieurs initiateurs iSCSI aient accès à un même espace de stockage facilement et rapidement. Il peut fonctionner sur l'installation réseau déjà en place. Contrairement aux autres solutions, il ne faut dons pas de matériels réseau supplémentaires. iSCSI est de plus en plus utilisé grâce à ses performance et son coût faible par rapport aux autres solutions existantes. 
 
+Ce protocole fonctionne en transportant des commandes SCSI sur le réseau IP. C'est à dire que les commandes effectuées par le client sont encapsulées en paquets pour être envoyés aux targets (périphériques de stockages) sur le réseau via le protocole TCP/IP. De son côté, la cible iSCSI va réceptionner les paquets et les décomposer afin de récupérer les commandes SCSI. Le système d'exploitation va analyser ses commandes comme venant d'un périphérique local.
 
+Il existe plusieurs solutions afin de sécuriser le transfert de données avec le protocole iSCSI. On peut exiger l'authentification de l'hôte/initiateur par le périphérique iSCSI/cible a chaque fois qu'il veut accéder aux données. Le protocole CHAP (Challenge Handshake Authentication Protocol) peut aussi être activé. CHAP permet l'authentification d'un périphérique au près d'un autre sans échange de mot de passe en clair sur le réseau.
 
+# Bibliographie
 
+1. 
+Lien : https://www.lemagit.fr/definition/iSCSI#:~:text=L%27appellation%20iSCSI%20(Internet%20Small,sur%20un%20réseau%20TCP%2FIP.
+Auteur : La Rédaction TechTarget
+Date de consultation : 14/11/2022
 
+2.
+Lien : https://community.fs.com/fr/blog/iscsi-storage-basics-plan-iscsi-san.html
+Auteur : Margaret
+Date de consultation : 14/11/2022
 
+3. 
+Lien : https://fr.wikipedia.org/wiki/ISCSI
+Auteur : inconnu
+Date de consultation : 14/11/2022
+
+4. 
+Lien : https://www.cisco.com/c/fr_ca/support/docs/smb/switches/cisco-350-series-managed-switches/smb5353-optimize-internet-small-computer-system-interface-iscsi-traf.pdf
+Auteur : inconnu
+Date de consultation : 14/11/2022
+
+5. 
+Lien : https://docs.vmware.com/en/VMware-vSphere/7.0/com.vmware.vsphere.storage.doc/GUID-CEA19961-9638-4E57-865E-64329BBFBDD2.html
+Auteur : inconnu
+Date de consultation : 14/11/2022
+
+6.
+Lien : https://docs.vmware.com/fr/vRealize-Suite/2019/com.vmware.vrealizesuite.overview.doc/GUID-EDA68F86-AA27-42DF-B786-DB97F034BB93.html#:~:text=Pour%20sécuriser%20des%20périphériques%20iSCSI,données%20sur%20le%20LUN%20cible.
+Auteur : inconnu
+Date de consultation : 14/11/2022
+
+7.
+Lien : https://fr.wikipedia.org/wiki/Challenge-Handshake_Authentication_Protocol 
+Auteur : inconnu
+Date de consultation : 14/11/2022
