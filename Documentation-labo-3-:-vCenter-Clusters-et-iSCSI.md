@@ -178,7 +178,7 @@ Si tout s'est bien passé, l'hôte de la machine virtuelle a changé.
  
 # Synthèse des concepts iSCSI
 
-Un iSCSI (Internet Small Computer System Interface) est protocole de la couche transport qui fonctionne sur un réseau TCP/IP. Ce protocole permet l'utilisation de stockage distant de la même manière qu'un stockage local. En effet, iSCSI permet le transfert de donnée entre un initiateur iSCSI (client faisant les requêtes SCSI) et la cible iSCSI (dispositifs de stockage).
+Un iSCSI (Internet Small Computer System Interface) est un protocole de la couche transport qui fonctionne sur un réseau TCP/IP. Ce protocole permet l'utilisation de stockage distant de la même manière qu'un stockage local. En effet, iSCSI permet le transfert de donnée entre un initiateur iSCSI (client faisant les requêtes SCSI) et la cible iSCSI (dispositifs de stockage).
 Ce protocole est utilisé pour que plusieurs initiateurs iSCSI aient accès à un même espace de stockage facilement et rapidement. Il peut fonctionner sur l'installation réseau déjà en place. Contrairement aux autres solutions, il ne faut dons pas de matériels réseau supplémentaires. iSCSI est de plus en plus utilisé grâce à ses performance et son coût faible par rapport aux autres solutions existantes. 
 
 Ce protocole fonctionne en transportant des commandes SCSI sur le réseau IP. C'est à dire que les commandes effectuées par le client sont encapsulées en paquets pour être envoyés aux targets (périphériques de stockages) sur le réseau via le protocole TCP/IP. De son côté, la cible iSCSI va réceptionner les paquets et les décomposer afin de récupérer les commandes SCSI. Le système d'exploitation va analyser ses commandes comme venant d'un périphérique local.
