@@ -188,36 +188,42 @@ Il existe plusieurs solutions afin de sécuriser le transfert de données avec l
 # Bibliographie
 
 1. 
-* Lien : https://www.lemagit.fr/definition/iSCSI#:~:text=L%27appellation%20iSCSI%20(Internet%20Small,sur%20un%20réseau%20TCP%2FIP.
-* Auteur : La Rédaction TechTarget
-* Date de consultation : 14/11/2022
+> * Lien : https://www.lemagit.fr/definition/iSCSI#:~:text=L%27appellation%20iSCSI%20(Internet%20Small,sur%20un%20réseau%20TCP%2FIP.
+> * Auteur : La Rédaction TechTarget
+> * Date de consultation : 14/11/2022
+
 
 2.
-* Lien : https://community.fs.com/fr/blog/iscsi-storage-basics-plan-iscsi-san.html
-* Auteur : Margaret
-* Date de consultation : 14/11/2022
+> * Lien : https://community.fs.com/fr/blog/iscsi-storage-basics-plan-iscsi-san.html
+> * Auteur : Margaret
+> * Date de consultation : 14/11/2022
+
 
 3. 
-* Lien : https://fr.wikipedia.org/wiki/ISCSI
-* Auteur : inconnu
-* Date de consultation : 14/11/2022
+> * Lien : https://fr.wikipedia.org/wiki/ISCSI
+> * Auteur : inconnu
+> * Date de consultation : 14/11/2022
+
 
 4. 
-* Lien : https://www.cisco.com/c/fr_ca/support/docs/smb/switches/cisco-350-series-managed-switches/smb5353-optimize-internet-small-computer-system-interface-iscsi-traf.pdf
-* Auteur : inconnu
-* Date de consultation : 14/11/2022
+> * Lien : https://www.cisco.com/c/fr_ca/support/docs/smb/switches/cisco-350-series-managed-switches/smb5353-optimize-internet-small-computer-system-interface-iscsi-traf.pdf
+> * Auteur : inconnu
+> * Date de consultation : 14/11/2022
+
 
 5. 
-* Lien : https://docs.vmware.com/en/VMware-vSphere/7.0/com.vmware.vsphere.storage.doc/GUID-CEA19961-9638-4E57-865E-64329BBFBDD2.html
-* Auteur : inconnu
-* Date de consultation : 14/11/2022
+> * Lien : https://docs.vmware.com/en/VMware-vSphere/7.0/com.vmware.vsphere.storage.doc/GUID-CEA19961-9638-4E57-865E-64329BBFBDD2.html
+> * Auteur : inconnu
+> * Date de consultation : 14/11/2022
+
 
 6.
-* Lien : https://docs.vmware.com/fr/vRealize-Suite/2019/com.vmware.vrealizesuite.overview.doc/GUID-EDA68F86-AA27-42DF-B786-DB97F034BB93.html#:~:text=Pour%20sécuriser%20des%20périphériques%20iSCSI,données%20sur%20le%20LUN%20cible.
-* Auteur : inconnu
-* Date de consultation : 14/11/2022
+> * Lien : https://docs.vmware.com/fr/vRealize-Suite/2019/com.vmware.vrealizesuite.overview.doc/GUID-EDA68F86-AA27-42DF-B786-DB97F034BB93.html#:~:text=Pour%20sécuriser%20des%20périphériques%20iSCSI,données%20sur%20le%20LUN%20cible.
+> * Auteur : inconnu
+> * Date de consultation : 14/11/2022
+
 
 7.
-* Lien : https://fr.wikipedia.org/wiki/Challenge-Handshake_Authentication_Protocol 
-* Auteur : inconnu
-* Date de consultation : 14/11/2022
+> * Lien : https://fr.wikipedia.org/wiki/Challenge-Handshake_Authentication_Protocol 
+> * Auteur : inconnu
+> * Date de consultation : 14/11/2022
