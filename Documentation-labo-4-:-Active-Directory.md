@@ -1,0 +1,158 @@
+
+Active Directory est une implémentation de services d'annuaire LDAP pour les systèmes d'exploitation Windows.
+
+Active Directory a pour principal objectif d'offrir des services centralisés d'identification et d'authentification à un réseau d'ordinateurs. Il permet également l'assignation et l'application des stratégies et l'installation des mises à jour critiques par les administrateurs.
+
+Dans ce Labo, nous allons installer Windows Server pour ensuite y installer Active Directory.
+
+## 1. Pré-requis
+Quelques modifications de notre infrastructure doivent être faites avant de commencer ce labo : 
+
+* Connecter la machine virtuelle sur le port group "EsxStudents" via la console accessible depuis l'interface de vSphere.
+
+* Cliquer ensuite sur Actions 
+<details><summary>Images</summary>
+
+![image](https://user-images.githubusercontent.com/75644069/204341031-56d98b25-3aa8-479a-bcc6-36ecdb5da708.png)
+
+![image](https://user-images.githubusercontent.com/75644069/204341060-15a4d854-5109-4249-b812-0f54a17c7f12.png)
+</details>
+
+* Modifier les paramètres en choisissant EsxStudents comme adaptateur réseau.
+<details><summary>Images</summary>
+
+![image](https://user-images.githubusercontent.com/75644069/204341076-96157f46-27b5-4dd2-b01e-3620264f7d5b.png)
+
+![image](https://user-images.githubusercontent.com/75644069/204341115-9c8415e5-d473-4c4b-b2b4-f33de809614e.png)
+</details>
+* Modifier le VLAN de notre ESX en 101
+<details><summary>Images</summary>
+
+![image](https://user-images.githubusercontent.com/75644069/204340663-95744784-1ef4-4e5e-b7af-ea4cc7865037.png)
+![image](https://user-images.githubusercontent.com/75644069/204340682-3dbbd0dd-1d61-40f9-b15e-ee1df155a62b.png)
+![image](https://user-images.githubusercontent.com/75644069/204340694-1fbd7194-c0d9-4346-90b7-e62309bb4166.png)
+
+</details>
+
+
+Allez sur l'adresse IP de l'ESXi et dans "mise en réseau"
+<details><summary>Images</summary>
+
+![image](https://user-images.githubusercontent.com/75644069/204343733-790536e9-b723-4ecd-86ce-5f62bbbb5b9b.png)
+
+![image](https://user-images.githubusercontent.com/75644069/204343804-bf90ee01-d05d-4c70-9d80-2c7c18a8bb37.png)
+
+</details>
+Cliquer sur VM Network pour préciser le Vlan 103 et ensuite acceptez les 3 paramètres dans sécurité
+<details><summary>Images</summary>
+
+![image](https://user-images.githubusercontent.com/75644069/204343819-7f92ac4d-57f7-4ddf-83a1-c756b831b332.png)
+
+![image](https://user-images.githubusercontent.com/75644069/204343844-9ef96664-5d77-41c3-a934-d22df53de0fc.png)
+</details>
+
+## 2. Installation d'un Domain Controller sur Windows Server
+[Création d'une machine virtuelle](https://github.com/burgersnake11/Administration-des-reseaux/wiki/Créer-une-machine-virtuelle), qui aura le rôle du serveur Windows.
+<details><summary>Images</summary>
+
+![image](https://user-images.githubusercontent.com/75644069/204345861-d75f360d-6824-44ac-98ba-95b294829575.png)
+
+</details>
+
+La configuration de la VM est la suivante : 
+> * 2 coeurs, 
+> * 2GO de RAM
+> *  60GO de disque 
+> * l'ISO est celui disponible dans le datastore (fichier SERVER_EVAL_x64FRE_en-us.iso)
+<details><summary>Images</summary>
+
+![image](https://user-images.githubusercontent.com/75644069/204345324-875866e8-2fbe-48ac-8686-449b057376fb.png)
+
+</details>
+
+Quand le système est installé :
+### Installation des VMWare Tools
+<details><summary>Images</summary>
+
+![image](https://user-images.githubusercontent.com/75644069/204346225-5c1255f3-d553-4c33-80f7-57cf81607735.png)
+
+![image](https://user-images.githubusercontent.com/75644069/204346236-297006ea-e00b-4c11-b3da-d03db8102cc1.png)
+
+![image](https://user-images.githubusercontent.com/75644069/204346434-7636e433-65dc-48f5-830b-f3ce0c9b07cd.png)
+
+![image](https://user-images.githubusercontent.com/75644069/204346452-f0a5fa82-1312-4e23-a426-6b44475428b9.png)
+
+![image](https://user-images.githubusercontent.com/75644069/204346469-f40cc070-5967-4456-85a0-d850a2aab803.png)
+
+![image](https://user-images.githubusercontent.com/75644069/204346476-8baf9102-a9be-4b8b-9a8f-9bae27191701.png)
+
+![image](https://user-images.githubusercontent.com/75644069/204346483-7db54bcb-4332-4388-a545-20fe3eb84495.png)
+
+![image](https://user-images.githubusercontent.com/75644069/204346491-5e0eb2f0-64a1-4cc8-b11f-07dc053ce589.png)
+
+</details>
+
+### Changer le nom du serveur (pas faisable, consignes erronées)
+<details><summary>Images</summary>
+
+![image](https://user-images.githubusercontent.com/75644069/204348067-d86eb923-f431-488d-a43b-23a6f89f0178.png)
+
+</details>
+### Configuration du fuseau horaire
+
+<details><summary>Images</summary>
+
+![image](https://user-images.githubusercontent.com/75644069/204347033-bb4e6f09-3b50-4a20-8b8f-069f770c3ed2.png)
+
+![image](https://user-images.githubusercontent.com/75644069/204347041-d123eaf0-ae3c-41fc-b97a-1772b5435216.png)
+
+![image](https://user-images.githubusercontent.com/75644069/204347054-43021c18-78ac-4659-8a34-6019f8b36785.png)
+
+</details>
+
+### Configurer votre serveur avec un adressage IP statique
+
+Les adresses ip sont indiquées dans le fichier "adressage-labo4.pdf" sur Moodle.
+Dans notre cas l'adressage est le suivant 
+```
+L1 7 DC 10.128.3.35
+L1 7 WinClient 10.128.3.36
+L1 7 Linux 10.128.3.37
+L1 7 Reserved 10.128.3.38 
+```
+<details><summary>Images</summary>
+
+![image](https://user-images.githubusercontent.com/75644069/204347870-21b16067-a1f1-426b-b0a9-f17f561fdb3c.png)
+
+</details>
+
+### Configurer les rôles que votre serveur va tenir, et les “features” (consoles de gestion)
+qui vont avec
+<details><summary>Images</summary>
+
+![image](https://user-images.githubusercontent.com/75644069/204348455-c8f8d2d3-ae68-4795-8591-cfbe18a337cb.png)
+
+![image](https://user-images.githubusercontent.com/75644069/204348666-84a30271-ba93-4a6c-977f-9bbea32f14c8.png)
+
+![image](https://user-images.githubusercontent.com/75644069/204348679-0858652e-c574-4f4d-82f5-a535cb006319.png)
+
+![image](https://user-images.githubusercontent.com/75644069/204348691-bb6d3406-6033-43cd-9b6a-606466e6209c.png)
+
+</details>
+
+Les rôles et features sont les suivants : 
+> *  Active Directory Domain Service
+<details><summary>Images</summary>
+
+![image](https://user-images.githubusercontent.com/75644069/204348721-336790dc-29c0-475d-83c2-5f68a6a97273.png)
+
+![image](https://user-images.githubusercontent.com/75644069/204348783-cd67c55e-675f-4993-b4f3-c7634bb728a6.png)
+
+</details>
+
+> *  DNS
+
+> *  DHCP
+> *  DFS Namespaces
+> *  DFS Replication
+
