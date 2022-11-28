@@ -195,6 +195,61 @@ Pour la suite, il faut juste sélectionner les paramètres par défauts
 ![image](https://user-images.githubusercontent.com/75644069/204349195-2ec989df-7705-4bcc-85d6-b37245f88bea.png)
 </details>
 
+### Promouvoir votre serveur en tant que Domain Controller
 
+Le nom de domaine est "lX-Y.lab"
 
+<details><summary>Images</summary>
 
+![image](https://user-images.githubusercontent.com/75644069/204349655-9bae262f-ef53-4ef0-8c81-a0463dac6a1c.png)
+
+![image](https://user-images.githubusercontent.com/75644069/204349675-aa32a10d-1710-4f0a-b657-702879f94b99.png)
+
+![image](https://user-images.githubusercontent.com/75644069/204349694-aa32d3f3-832a-49ee-9be9-e5432314da2f.png)
+
+![image](https://user-images.githubusercontent.com/75644069/204349748-d7683d18-c159-476a-a870-0ee3e8f4701e.png)
+
+</details>
+
+Redémarrez ensuite le serveur
+
+Les commandes “dcdiag” et “dcdiag /test:DNS” permettent de vérifier l'installation
+
+<details><summary>Images</summary>
+
+![image](https://user-images.githubusercontent.com/75644069/204349960-0381c43d-1db2-4712-95e3-8a6f005971e3.png)
+
+![image](https://user-images.githubusercontent.com/75644069/204349974-af116c82-671f-4af8-9147-5da17dba979b.png)
+</details>
+
+## 3. Gestion de l’AD avec la console ADUC 
+### Créer des “Organizational Units”
+Pour ce faire, dans le Server Manager, depuis le menu “Tools”, ouvrez la console “Active Directory Users
+and Computer”
+<details><summary>Images</summary>
+
+![image](https://user-images.githubusercontent.com/75644069/204351754-99338bf4-f495-410a-a609-f5faf9705ccc.png)
+
+</details>
+
+Il faut créer 3 Organizational Units : 
+> * utilisateurs
+<details><summary>Images</summary>
+
+![image](https://user-images.githubusercontent.com/75644069/204352059-a529fb05-b69a-4d6c-936b-23e26f071e5b.png)
+
+</details>
+
+> * groupes
+<details><summary>Images</summary>
+
+![image](https://user-images.githubusercontent.com/75644069/204352091-31015b5e-2e1d-4912-b6aa-852686d0576b.png)
+
+</details>
+
+> * ordinateurs
+<details><summary>Images</summary>
+
+![image](https://user-images.githubusercontent.com/75644069/204352129-519d001c-9bf5-45f7-9f57-cd786708bbf4.png)
+
+</details>
