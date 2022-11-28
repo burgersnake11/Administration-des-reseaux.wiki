@@ -153,7 +153,8 @@ Les rôles et features sont les suivants :
 > *  DNS
 <details><summary>Images</summary>
 
-![image](https://user-images.githubusercontent.com/75644069/204348864-176cbec1-c92a-46de-a9c4-062a395c21e4.png)
+![image](https://user-images.githubusercontent.com/75644069/204356694-f680dc7c-36ed-43d2-b862-ed8fb4602d61.png)
+
 
 ![image](https://user-images.githubusercontent.com/75644069/204348885-b1c21b19-b9b7-4d9a-8204-8c99e84f0722.png)
 </details>
