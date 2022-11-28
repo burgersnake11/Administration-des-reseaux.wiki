@@ -151,8 +151,50 @@ Les rôles et features sont les suivants :
 </details>
 
 > *  DNS
+<details><summary>Images</summary>
+
+![image](https://user-images.githubusercontent.com/75644069/204348864-176cbec1-c92a-46de-a9c4-062a395c21e4.png)
+
+![image](https://user-images.githubusercontent.com/75644069/204348885-b1c21b19-b9b7-4d9a-8204-8c99e84f0722.png)
+</details>
 
 > *  DHCP
+<details><summary>Images</summary>
+
+![image](https://user-images.githubusercontent.com/75644069/204349032-021824c1-a8da-45a2-b3c5-ed2961d132c4.png)
+
+</details>
+
 > *  DFS Namespaces
+<details><summary>Images</summary>
+
+![image](https://user-images.githubusercontent.com/75644069/204349061-c8247592-1285-406e-aa49-ef3a1ed8714a.png)
+
+</details>
+
 > *  DFS Replication
+<details><summary>Images</summary>
+
+![image](https://user-images.githubusercontent.com/75644069/204349092-d5a00f12-0884-4a5c-8a9b-3261b6d74619.png)
+
+</details>
+
+Pour la suite, il faut juste sélectionner les paramètres par défauts
+<details><summary>Images</summary>
+
+![image](https://user-images.githubusercontent.com/75644069/204349121-afd74353-e2fb-4f0e-a987-cb02a9d3fb84.png)
+
+![image](https://user-images.githubusercontent.com/75644069/204349139-7545fc32-f2df-4ac2-9b4c-b914554aa79c.png)
+
+![image](https://user-images.githubusercontent.com/75644069/204349149-9b21b134-a253-4ade-bb4b-ea85e80aab2f.png)
+
+![image](https://user-images.githubusercontent.com/75644069/204349166-c3123bc2-a103-4952-a9ab-01d7f121b8c6.png)
+
+![image](https://user-images.githubusercontent.com/75644069/204349181-6c9f709d-2cd6-485b-967b-62cfb1cd53f4.png)
+
+![image](https://user-images.githubusercontent.com/75644069/204349195-2ec989df-7705-4bcc-85d6-b37245f88bea.png)
+</details>
+
+
+
 
