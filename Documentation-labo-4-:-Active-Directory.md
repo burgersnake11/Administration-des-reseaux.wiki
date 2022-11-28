@@ -24,7 +24,7 @@ Quelques modifications de notre infrastructure doivent être faites avant de com
 ![image](https://user-images.githubusercontent.com/75644069/204341115-9c8415e5-d473-4c4b-b2b4-f33de809614e.png)
 </details>
 
-### Modifier  les paramètre du réseau de management de vos esx pour que le vlan soit 101
+### Modifier les paramètre du réseau de management de vos esx pour que le vlan soit 101
 
 <details><summary>Images</summary>
 
@@ -141,8 +141,7 @@ L1 7 Reserved 10.128.3.38
 
 </details>
 
-### Configurer les rôles que votre serveur va tenir, et les “features” (consoles de gestion)
-qui vont avec
+### Configurer les rôles que votre serveur va tenir, et les “features” (consoles de gestion) qui vont avec
 <details><summary>Images</summary>
 
 ![image](https://user-images.githubusercontent.com/75644069/204348455-c8f8d2d3-ae68-4795-8591-cfbe18a337cb.png)
