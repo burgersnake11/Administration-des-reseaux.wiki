@@ -1,16 +1,13 @@
 
-Active Directory est une implémentation de services d'annuaire LDAP pour les systèmes d'exploitation Windows.
-
-Active Directory a pour principal objectif d'offrir des services centralisés d'identification et d'authentification à un réseau d'ordinateurs. Il permet également l'assignation et l'application des stratégies et l'installation des mises à jour critiques par les administrateurs.
-
 Dans ce Labo, nous allons installer Windows Server pour ensuite y installer Active Directory.
 
 ## 1. Pré-requis
 Quelques modifications de notre infrastructure doivent être faites avant de commencer ce labo : 
 
-* Connecter la machine virtuelle sur le port group "EsxStudents" via la console accessible depuis l'interface de vSphere.
+### Connecter la machine virtuelle sur le port group "EsxStudents" via la console accessible depuis l'interface de vSphere.
 
-* Cliquer ensuite sur Actions 
+### Cliquer ensuite sur Actions 
+
 <details><summary>Images</summary>
 
 ![image](https://user-images.githubusercontent.com/75644069/204341031-56d98b25-3aa8-479a-bcc6-36ecdb5da708.png)
@@ -18,24 +15,29 @@ Quelques modifications de notre infrastructure doivent être faites avant de com
 ![image](https://user-images.githubusercontent.com/75644069/204341060-15a4d854-5109-4249-b812-0f54a17c7f12.png)
 </details>
 
-* Modifier les paramètres en choisissant EsxStudents comme adaptateur réseau.
+### Modifier les paramètres en choisissant EsxStudents comme adaptateur réseau.
+
 <details><summary>Images</summary>
 
 ![image](https://user-images.githubusercontent.com/75644069/204341076-96157f46-27b5-4dd2-b01e-3620264f7d5b.png)
 
 ![image](https://user-images.githubusercontent.com/75644069/204341115-9c8415e5-d473-4c4b-b2b4-f33de809614e.png)
 </details>
-* Modifier le VLAN de notre ESX en 101
+
+### Modifier  les paramètre du réseau de management de vos esx pour que le vlan soit 101
+
 <details><summary>Images</summary>
 
 ![image](https://user-images.githubusercontent.com/75644069/204340663-95744784-1ef4-4e5e-b7af-ea4cc7865037.png)
+
 ![image](https://user-images.githubusercontent.com/75644069/204340682-3dbbd0dd-1d61-40f9-b15e-ee1df155a62b.png)
+
 ![image](https://user-images.githubusercontent.com/75644069/204340694-1fbd7194-c0d9-4346-90b7-e62309bb4166.png)
 
 </details>
 
 
-Allez sur l'adresse IP de l'ESXi et dans "mise en réseau"
+### Allez sur l'adresse IP de l'ESXi et dans "mise en réseau"
 <details><summary>Images</summary>
 
 ![image](https://user-images.githubusercontent.com/75644069/204343733-790536e9-b723-4ecd-86ce-5f62bbbb5b9b.png)
@@ -43,12 +45,24 @@ Allez sur l'adresse IP de l'ESXi et dans "mise en réseau"
 ![image](https://user-images.githubusercontent.com/75644069/204343804-bf90ee01-d05d-4c70-9d80-2c7c18a8bb37.png)
 
 </details>
-Cliquer sur VM Network pour préciser le Vlan 103 et ensuite acceptez les 3 paramètres dans sécurité
+
+### Cliquer sur VM Network pour préciser le Vlan 103  
+
 <details><summary>Images</summary>
 
 ![image](https://user-images.githubusercontent.com/75644069/204343819-7f92ac4d-57f7-4ddf-83a1-c756b831b332.png)
 
 ![image](https://user-images.githubusercontent.com/75644069/204343844-9ef96664-5d77-41c3-a934-d22df53de0fc.png)
+</details>
+
+### Accepter les 3 paramètres dans sécurité
+
+<details><summary>Images</summary>
+
+![image](https://user-images.githubusercontent.com/75644069/204357777-e2c49420-1f13-48d8-b7ac-f5425a67a1c7.png)
+
+![image](https://user-images.githubusercontent.com/75644069/204357881-d865a389-bf4c-4772-9d61-521c24db8bbe.png)
+
 </details>
 
 ## 2. Installation d'un Domain Controller sur Windows Server
