@@ -253,3 +253,47 @@ Il faut créer 3 Organizational Units :
 ![image](https://user-images.githubusercontent.com/75644069/204352129-519d001c-9bf5-45f7-9f57-cd786708bbf4.png)
 
 </details>
+
+
+#### Créer ensuite un utilisateur à votre nom dans l’OU utilisateurs
+<details><summary>Images</summary>
+
+![image](https://user-images.githubusercontent.com/75644069/204355011-9859829d-a3f6-4f28-bf44-743bb35f0028.png)
+
+![image](https://user-images.githubusercontent.com/75644069/204355029-c559ed76-b675-48d2-aa31-b148a30b747d.png)
+
+![image](https://user-images.githubusercontent.com/75644069/204355046-a2ef2b52-07b0-40c0-917b-e773c1847e8b.png)
+
+![image](https://user-images.githubusercontent.com/75644069/204355066-7b3a76e3-76ae-4298-8c6f-0cf4a5e86e2f.png)
+</details>
+
+#### Créer un groupe “étudiants” dans l’OU groupes.
+<details><summary>Images</summary>
+
+![image](https://user-images.githubusercontent.com/75644069/204355122-c3dd6719-f387-4126-95a4-22e2e27ed8d5.png)
+
+![image](https://user-images.githubusercontent.com/75644069/204355132-f7598700-7f7a-4b73-b2d6-7506a0dea174.png)
+
+![image](https://user-images.githubusercontent.com/75644069/204355144-ec3e2571-9604-4a34-b053-a313b5134c76.png)
+
+![image](https://user-images.githubusercontent.com/75644069/204355150-697318fc-07cf-45b2-84b6-5d51931c71d8.png)
+</details>
+
+#### Ajouter ensuite votre utilisateur dans le groupe “étudiants”.
+<details><summary>Images</summary>
+
+![image](https://user-images.githubusercontent.com/75644069/204355192-fb488079-6a39-4e21-91dd-f07afb80062b.png)
+
+![image](https://user-images.githubusercontent.com/75644069/204355202-3d6ad9c0-9248-44f9-ba65-59d4512b0873.png)
+
+![image](https://user-images.githubusercontent.com/75644069/204355211-4365dc94-99d2-47f7-a36a-4c5da54807ab.png)
+
+![image](https://user-images.githubusercontent.com/75644069/204355216-20acf87a-3bb5-4c49-b8ec-3aa078ff8c9e.png)
+</details>
+
+### Ajouter une machine virtuelle Windows (poste client) dans le même subnet que votre AD
+
+La configuration est la suivante : 
+* Le serveur DNS est le serveur AD 
+
+Une fois la configuration finie, le serveur devrait être accessible depuis la console ADUC, déplacer le dans l'OU ordinateurs.
