@@ -112,6 +112,7 @@ Quand le système est installé :
 ![image](https://user-images.githubusercontent.com/75644069/204348067-d86eb923-f431-488d-a43b-23a6f89f0178.png)
 
 </details>
+
 ### Configuration du fuseau horaire
 
 <details><summary>Images</summary>
