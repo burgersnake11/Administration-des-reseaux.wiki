@@ -81,6 +81,14 @@ La configuration de la VM est la suivante :
 <details><summary>Images</summary>
 
 ![image](https://user-images.githubusercontent.com/75644069/204345324-875866e8-2fbe-48ac-8686-449b057376fb.png)
+![image](https://user-images.githubusercontent.com/71380249/205913003-f1d5f85f-9389-478c-800d-43aef417cf44.png)
+![image](https://user-images.githubusercontent.com/71380249/205913022-cd0289b5-1039-4b6a-a179-5a90189ccf58.png)
+![image](https://user-images.githubusercontent.com/71380249/205913044-c9c6e5f0-1216-4656-9202-49eb7719b213.png)
+![image](https://user-images.githubusercontent.com/71380249/205913138-39e0995f-c592-4c65-ab58-722fc9aa31c8.png)
+![image](https://user-images.githubusercontent.com/71380249/205913149-5ee080f1-787a-457c-b487-ada52cae9003.png)
+![image](https://user-images.githubusercontent.com/71380249/205913168-514714d2-40c4-4096-ae3b-85856cacbebe.png)
+![image](https://user-images.githubusercontent.com/71380249/205913194-fa720c96-a7f6-46cb-b6ff-a745566f6f3a.png)
+
 
 </details>
 
@@ -302,13 +310,35 @@ Il faut créer 3 Organizational Units :
 ![image](https://user-images.githubusercontent.com/75644069/204355202-3d6ad9c0-9248-44f9-ba65-59d4512b0873.png)
 
 ![image](https://user-images.githubusercontent.com/75644069/204355211-4365dc94-99d2-47f7-a36a-4c5da54807ab.png)
-
 ![image](https://user-images.githubusercontent.com/75644069/204355216-20acf87a-3bb5-4c49-b8ec-3aa078ff8c9e.png)
 </details>
 
 ### Ajouter une machine virtuelle Windows (poste client) dans le même subnet que votre AD
 
-La configuration est la suivante : 
-* Le serveur DNS est le serveur AD 
+Pour ce faire, nous devons créer une [nouvelle machine virtuelle](https://github.com/burgersnake11/Administration-des-reseaux/wiki/Créer-une-machine-virtuelle), qui aura le rôle de client Windows.
 
-Une fois la configuration finie, le serveur devrait être accessible depuis la console ADUC, déplacer le dans l'OU ordinateurs.
+Après l'installation du client serveur, il faut lui ajouter une ip statique et un DNS (serveur windows)
+<details><summary>Images</summary>
+
+![image](https://user-images.githubusercontent.com/71380249/205915293-3da4a2aa-9d15-4c7a-989d-5feb7191a9fc.png)
+
+</details>
+
+Ensuite, nous devons changer le domaine dans lequel le client Windows se situe 
+
+<details><summary>Images</summary>
+
+![image](https://user-images.githubusercontent.com/71380249/205916188-a2b2af65-5d4d-4651-9853-dbe5f5a068e4.png)
+
+</details>
+
+Pour finir, sur le serveur Windows dans l'ADUC, nous devrions voir le nouveau client Windows. Il faut le déplacer dans l'OU "ordinateurs"
+
+<details><summary>Images</summary>
+
+![image](https://user-images.githubusercontent.com/71380249/205916578-f9fa409f-ca33-499f-ba40-bfb09405125e.png)
+![image](https://user-images.githubusercontent.com/71380249/205916586-574ac5ad-5cab-41b3-8835-bc023d7c9536.png)
+![image](https://user-images.githubusercontent.com/71380249/205916604-9bf503bc-5f3b-4b75-92ac-23558aa88cd1.png)
+![image](https://user-images.githubusercontent.com/71380249/205916611-7c1a32e4-7c89-4635-9284-642d6a14362f.png)
+
+</details>
