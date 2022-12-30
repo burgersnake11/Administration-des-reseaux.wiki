@@ -155,7 +155,7 @@ Cliquer ensuite sur le bouton "Action" puis "Edit".
 
 </details>
 
-Sur cet onglet, modifier les paramètres "account lockout policy".
+Sur cet onglet, double-cliqué et vous aurez accès à une page permettant de modifier ces paramètres.
 
 <details><summary>Images</summary>
 
@@ -276,5 +276,68 @@ foreach($user in $users) {
 * 4) Si il existe, on change les informations du User avec les informations contenue dans le fichier CSV.
 
 # Automatisation : 
+
+Nous allons automatiser la création d'utilisateur. Pour ce faire, nous allons créer une tâche automatisée sur notre serveur afin de lancé le script de création de compte toutes les heures. 
+
+## Création d'un tâche automatisée : 
+
+* 1) Faites la combinaison de touche "windows + r"
+* 2) Sur la fenêtre qui va s'ouvrir, écrivez "taskschd.msc" et cliquez sur "enter"
+<details><summary>Image</summary>
+
+![image](https://user-images.githubusercontent.com/75644069/210089957-236d44df-2308-4e00-80d8-aaa3d2ef0770.png)
+
+</details>
+* 3) Une fenêtre permettant de créer des tâche va s'ouvrir, cliquer donc sur "create task"
+<details><summary>Image</summary>
+
+![image](https://user-images.githubusercontent.com/75644069/210089977-d305e01b-241e-498c-a02f-34dbae93eada.png)
+
+</details>
+
+* 4) Remplissez les différents champs de la fenêtre qui vient de s'ouvrir
+<details><summary>Image</summary>
+
+![image](https://user-images.githubusercontent.com/75644069/210090054-2a221ba2-373f-4cb9-a89b-e5bca595e92c.png)
+
+</details>
+
+* 5) Créer un nouveau trigger en cliquant sur "new"
+
+<details><summary>Image</summary>
+
+![image](https://user-images.githubusercontent.com/75644069/210090172-f93c1a6f-edae-4aa1-96d9-8e0882248daf.png)
+
+</details>
+
+* 6) Cocher la case "Repeat task every:" et sélectionner "1 hour"
+
+<details><summary>Image</summary>
+
+![image](https://user-images.githubusercontent.com/75644069/210090229-9732623f-4b32-4288-9bc1-6fb550071270.png)
+
+</details>
+
+* 7) Validez
+* 8) Rendez vous sur l'onglet "Action" et cliquer sur "New"
+<details><summary>Image</summary>
+
+![image](https://user-images.githubusercontent.com/75644069/210090372-411f23a2-4b15-4641-8f88-590e7e2f5124.png)
+
+</details>
+
+* 9) Sélectionnez "Start a program", indiquez que c'est un programme PowerShell et indiquez le path vers le script de création de User
+<details><summary>Image</summary>
+
+![image](https://user-images.githubusercontent.com/75644069/210090485-601e3e70-42ce-40d8-af63-c35d1e47f4a9.png)
+
+</details>
+
+La tâche automatisée devrait normalement être lancée toutes les heures.
+<details><summary>Image</summary>
+
+![image](https://user-images.githubusercontent.com/75644069/210090559-d133b016-2562-4c3b-8981-15b27fad7510.png)
+
+</details>
 
 
