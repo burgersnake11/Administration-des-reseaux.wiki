@@ -1,0 +1,280 @@
+# Introduction 
+
+Cette documentation va détailler les différentes étapes afin de créer des scripts automatisant certaines tâches. Les tâches à automatiser sont les suivantes : 
+* Sur base d’un CSV dont vous définissez et documentez la structure, créer
+automatiquement des comptes utilisateurs Active Directory
+* Sur base d’un CSV dont vous définissez et documentez la structure, désactiver
+automatiquement des comptes utilisateurs AD
+* Débloquer facilement le compte d’un utilisateur ayant dépassé le nombre de
+tentatives de login erroné
+* Sur base d’un CSV dont vous définissez et documentez la structure, modifier
+automatiquement des informations sur des comptes utilisateur
+
+Pour se faire, nous avons choisi de faire des scripts en PowerShell, le langage python aurait aussi pu être utilisé.
+
+# Scripts
+
+## 1) Script 1, Créer des comptes utilisateurs : 
+
+Ce programme prendra en paramètre le path du fichier CSV contenant les informations des Users à créer.
+<details><summary>Fichier CSV</summary>
+
+
+![image](https://user-images.githubusercontent.com/75644069/210083717-042ce6f7-62d1-4013-b236-2fb4b975cf59.png)
+
+
+</details>
+
+<details><summary>Programme</summary>
+
+```ps1
+
+#Import du module "ActiveDirectory" pour pouvoir gérer l'active directory
+Import-Module ActiveDirectory
+
+#Stockage de toutes les données du fichiers CSV, passé en paramètre dans la commande powershell, dans la variable "user"
+$users = Import-CSV -Path $args[0] -Delimiter ";"
+
+#Récupération des données des utilisateurs du fichiers CSV
+foreach($user in $users) {
+	$firstname = $user.firstname
+	$lastname = $user.lastname
+	$username = $user.username
+	$password = $user.password
+	
+	#Check si l'utilisateur existe déjà 
+	if(Get-ADUser -F { SamAccountName -eq $username}) {
+		Write-Host "Utilisateur $username deja cree"
+	} else {
+		#Création d'un nouvel utilisateur dans l'AD avec les données du fichiers CSV
+		New-ADUser `
+			-Name "$lastname $firstname" `
+			-Surname $lastname `
+			-SamAccountName $username `
+			-GivenName $firstname `
+			-DisplayName "$lastname $firstname" `
+			-Enabled $true `
+			-AccountPassword (ConvertTo-SecureString $password -AsPlainText -Force) `
+			-Path "OU=utilisateurs, DC=l1-7, DC=lab" `
+			-PasswordNeverExpires $true `
+			-ChangePasswordAtLogon $false
+	
+		Write-Host "La creation de l'utilisateur $username a ete un succes !"
+	}
+}
+
+```
+
+</details>
+
+
+### Fonctionnement : 
+* 1) On importe le fichier CSV et on extrait les données.
+* 2) On passe dans une boucle qui s'exécutera pour chaque User dans le fichier CSV.
+* 3) On récupère les données d'un user.
+* 4) On vérifie qu'il n'a pas encore été créé, si il a déjà été créé, on ne le crée pas et si il n'a pas encore été créé on passe dans le else.
+* 5) On défini des options et on leur donne une valeur.
+
+
+## 2) Script 2, Désactiver des comptes utilisateurs : 
+
+Ce programme prendra en paramètre le path du fichier CSV contenant les informations des User à désactiver.
+
+<details><summary>Fichier CSV</summary>
+
+
+![image](https://user-images.githubusercontent.com/75644069/210083764-cbd3c1ea-c896-47a3-9e76-3ebfe99df0bc.png)
+
+</details>
+
+<details><summary>Programme</summary>
+
+
+```ps1
+
+#Import du module "ActiveDirectory" pour pouvoir gérer l'active directory
+Import-Module ActiveDirectory
+
+#Stockage de toutes les données du fichiers CSV, passé en paramètre dans la commande powershell, dans la variable "user"
+$users = Import-CSV -Path $args[0] -Delimiter ";"
+
+#Récupération des données des utilisateurs du fichiers CSV
+foreach($user in $users) {
+	$username = $user.username
+	
+	#Check si l'utilisateur existe, s'il existe désactive le compte, si non, on renvoie que l'utilisateur n'existe pas
+	if(Get-ADUser -F { SamAccountName -eq $username}) {
+		
+		#Récupère la valeur de la propriété "Enable"
+		$disabled = Get-ADUser -identity $username -properties * | Select -property Enabled
+		$disabled = $disabled.Enabled
+
+		#Check si l'utilisateur est "Enable", si oui, il le désactive, si non, renvoie qu'il est déjà désactivé
+		if($disabled) {
+			Disable-ADAccount $username
+			Write-Host "L'utilisateur $username a bien ete desactive !"	
+		} else {
+			Write-Host "L'utilisateur $username n'est pas active !"
+		}	
+	} else {
+		Write-Host "L'utilisateur $username n'existe pas !"
+	}
+}
+
+```
+
+
+</details>
+
+
+### Fonctionnement : 
+
+* 1) On importe le fichier CSV et on extrait les données.
+* 2) On passe dans une boucle qui s'exécutera pour chaque User dans le fichier CSV.
+* 3) On vérifie que le user existe.
+* 4) Si il existe, on vérifie que le user est enable.
+* 5) si il est enable, le désactive.
+
+
+## Script 3 : 
+
+Pour ce programme nous avons du modifier l'account lockout policy de l'active directory.
+
+Pour ce faire, cliquer sur le bouton "Tools" de l'active directory, puis cliquer sur "Group Policy Management".
+<details><summary>Images</summary>
+
+![image](https://user-images.githubusercontent.com/75644069/210086696-23733e3b-8035-49d0-99a0-572ba30f00b4.png)
+![image](https://user-images.githubusercontent.com/75644069/210086745-a358f519-ad90-46c3-bf53-f2085c658fbb.png)
+
+</details>
+Cliquer ensuite sur le bouton "Action" puis "Edit".
+
+<details><summary>Images</summary>
+
+![image](https://user-images.githubusercontent.com/75644069/210086799-fd0f47aa-29e8-42b0-8846-dd6835324b1f.png)
+
+</details>
+
+Sur cet onglet, modifier les paramètres "account lockout policy".
+
+<details><summary>Images</summary>
+
+![image](https://user-images.githubusercontent.com/75644069/210086815-f325ec23-7acb-4c05-ad00-1a96efbf7c47.png)
+
+</details>
+
+Ce programme prendra comme paramètre le Username du User à débloquer. 
+
+<details><summary>Programme</summary>
+
+
+```ps1
+
+#Import du module "ActiveDirectory" pour pouvoir gérer l'active directory
+Import-Module ActiveDirectory
+
+#Récupération du User étant lock 
+$username = $args[0]
+
+#Check si l'utilisateur rentré en paramètre existe bien, si oui continue le script, si non, renvoie qu'il n'existe pas
+if(Get-ADUser -F { SamAccountName -eq $username}) {
+	
+	#Récupére la valeur de la propriété "lockedout"
+	$locked = Get-ADUser -identity $username -properties * | Select -property lockedout
+	$locked = $locked.lockedout
+	
+	#Check si l'utilisateur est bloqué ou pas, si oui il le débloque, si non, renvoie qu'il n'est pas bloqué
+	if($locked) {
+		Unlock-ADAccount $username
+		Write-Host "L'utilisateur $username a bien ete debloque !"
+	} else {
+		Write-Host "L'utilisateur $username n'est pas bloque !"
+	}
+} else {
+	Write-Host "L'utilisateur $username n'existe pas !"
+}
+
+```
+
+
+</details>
+
+
+### Fonctionnement : 
+
+* 1) Récupération du Username, du User à débloquer, passé en paramètre.
+* 2) On vérifie que le user existe.
+* 3) On récupère la valeur de lockedout.
+* 4) On vérifie que lockedout est à true (l'utilisateur est bloqué).
+* 5) Si l'utilisateur est bloqué, le débloque.
+
+## Script 4 : Modifier les informations d'un User
+
+Ce programme prendra en paramètre le path du fichier CSV contenant les informations des User à modifier.
+
+<details><summary>Fichier CSV</summary>
+
+
+![image](https://user-images.githubusercontent.com/75644069/210083829-566cb0a1-0808-4cb5-9c9b-e453ceb96231.png)
+
+
+</details>
+
+<details><summary>Programme</summary>
+
+
+```ps1
+
+#Import du module "ActiveDirectory" pour pouvoir gérer l'active directory
+Import-Module ActiveDirectory
+
+#Stockage de toutes les données du fichiers CSV, passé en paramètre dans la commande powershell, dans la variable "user"
+$users = Import-CSV -Path $args[0] -Delimiter ";"
+
+#Récupération des données des utilisateurs du fichiers CSV
+foreach($user in $users) {
+	$firstname = $user.firstname
+	$lastname = $user.lastname
+	$username = $user.username
+	$password = $user.password
+	
+	#Conversion du password en secure password
+	$password = ConvertTo-SecureString $password -AsPlainText -Force
+	
+	#Check si l'utilisateur existe, si oui, on change toutes les données de celui-ci avec les nouvelles, si non renvoie que l'utilisateur n'existe pas
+	if(Get-ADUser -F {SamAccountName -eq $username}) {
+		
+		#Récupère toutes les données nécessaires à un utilisateur
+		$datauser = Get-ADUser -identity $username
+
+		#Change les données le l'utilisateur avec les nouvelles données
+		Set-ADUser -identity $username -Surname $lastname -GivenName $firstname -DisplayName "$lastname $firstname"
+
+		#Change le nom de l'utilisateur avec celui donné dans le CSV
+		Rename-ADObject $datauser -NewName "$lastname $firstname"
+
+		#Change le password de l'utilisateur avec celui donnée dans le CSV qui a été au préalable secure
+		Set-ADAccountPassword -identity $username -reset -NewPassword $password
+
+		Write-Host "Les informations de l'utilisateur $username ont bien ete changees !"
+	} else {
+		Write-Host "L'utilisateur $username n'existe pas"
+	}
+}
+
+```
+
+
+</details>
+
+
+### Fonctionnement : 
+
+* 1) On importe le fichier CSV et on extrait les données.
+* 2) On passe dans une boucle qui s'exécutera pour chaque User dans le fichier CSV.
+* 3) On vérifie que le user existe.
+* 4) Si il existe, on change les informations du User avec les informations contenue dans le fichier CSV.
+
+# Automatisation : 
+
+
