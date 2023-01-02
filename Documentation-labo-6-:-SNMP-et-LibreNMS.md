@@ -350,6 +350,19 @@ Dans le fichier de configuration "/etc/httpd/conf.d/librenms.conf", nous avions 
 
 Nous avions laissé la timezone du site internet en UTC (par défaut), alors que MariaDB était en UTC +1. On a donc changé la timezone du site dans le fichier de configuration "/etc/php.ini" en ajoutant << timedatectl set-timezone "Europe/Brussels" >> dans le bracket "date".
  
+Sources : 
+
+### 1) 
+
+https://www.cisco.com/c/en/us/support/switches/catalyst-2960-series-switches/series.html
+
+### 2) 
+
+https://docs.librenms.org/Installation/Install-LibreNMS/
+
+### 3) 
+
+https://microage.com/wp-content/uploads/2016/02/Cisco-Catalyst-2960-X-Series-Switches-Data-Sheet-1.pdf
 
 
 
