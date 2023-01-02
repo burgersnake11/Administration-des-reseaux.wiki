@@ -1,4 +1,3 @@
-# Documentation labo 6 : SNMP
 
 # Introduction :
 
