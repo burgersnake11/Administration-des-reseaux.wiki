@@ -25,6 +25,10 @@ Ce programme prendra en paramètre le path du fichier CSV contenant les informat
 
 </details>
 
+Nous avons choisi d'utiliser uniquement le Username, unique, pour pouvoir identifier la personne.
+De plus, nous utilisons le nom et prénom de la personne pour savoir qui est le user introduit dans l'AD
+et un mot de passe pour que l'utilisateur puisse se connecter au domaine
+
 <details><summary>Programme</summary>
 
 ```ps1
@@ -86,6 +90,8 @@ Ce programme prendra en paramètre le path du fichier CSV contenant les informat
 ![image](https://user-images.githubusercontent.com/75644069/210083764-cbd3c1ea-c896-47a3-9e76-3ebfe99df0bc.png)
 
 </details>
+
+Pour ce script, nous n'utilisons que le username qui est unique pour débloquer l'utilisateur
 
 <details><summary>Programme</summary>
 
@@ -219,6 +225,8 @@ Ce programme prendra en paramètre le path du fichier CSV contenant les informat
 
 
 </details>
+
+Ici, comme dans le script 1, nous demandons le username, le prénom, le nom de famille et le mot de passe. Ces données remplaceront celles actuelles. Malheureusement, nous avons décidé de demander toutes ces données donc si une personne ne veut pas changer soit le mdp, soit le username, soit le prénom, soit le nom de famille, il devra remplir le CSV avec les mêmes données qu'avant.
 
 <details><summary>Programme</summary>
 
