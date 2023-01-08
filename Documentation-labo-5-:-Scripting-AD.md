@@ -14,7 +14,7 @@ Pour se faire, nous avons choisi de faire des scripts en PowerShell, le langage 
 
 # Scripts
 
-## 1) Script 1, Créer des comptes utilisateurs : 
+## Script 1, Créer des comptes utilisateurs : 
 
 Ce programme prendra en paramètre le path du fichier CSV contenant les informations des Users à créer.
 <details><summary>Fichier CSV</summary>
@@ -80,7 +80,7 @@ foreach($user in $users) {
 * 5) On défini des options et on leur donne une valeur.
 
 
-## 2) Script 2, Désactiver des comptes utilisateurs : 
+## Script 2, Désactiver des comptes utilisateurs : 
 
 Ce programme prendra en paramètre le path du fichier CSV contenant les informations des User à désactiver.
 
