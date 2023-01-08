@@ -142,7 +142,7 @@ foreach($user in $users) {
 * 5) si il est enable, le désactive.
 
 
-## Script 3 : 
+## Script 3, débloquer un compte : 
 
 Pour ce programme nous avons du modifier l'account lockout policy de l'active directory.
 
