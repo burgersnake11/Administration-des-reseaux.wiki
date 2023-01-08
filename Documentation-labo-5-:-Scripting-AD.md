@@ -79,6 +79,9 @@ foreach($user in $users) {
 * 4) On vérifie qu'il n'a pas encore été créé, si il a déjà été créé, on ne le crée pas et si il n'a pas encore été créé on passe dans le else.
 * 5) On défini des options et on leur donne une valeur.
 
+Pour lancer le script : 
+
+```powershell .\addUsers.ps1 ./csv/addUsers.csv```
 
 ## Script 2, Désactiver des comptes utilisateurs : 
 
@@ -141,6 +144,9 @@ foreach($user in $users) {
 * 4) Si il existe, on vérifie que le user est enable.
 * 5) si il est enable, le désactive.
 
+Pour lancer ce script : 
+
+```powershell .\delUsers.ps1 ./csv/delUsers.csv```
 
 ## Script 3, débloquer un compte : 
 
@@ -214,6 +220,10 @@ if(Get-ADUser -F { SamAccountName -eq $username}) {
 * 4) On vérifie que lockedout est à true (l'utilisateur est bloqué).
 * 5) Si l'utilisateur est bloqué, le débloque.
 
+Pour lancer ce script : 
+
+```powershell .\unlockUsers.ps1 <Username>```
+
 ## Script 4 : Modifier les informations d'un User
 
 Ce programme prendra en paramètre le path du fichier CSV contenant les informations des User à modifier.
@@ -282,6 +292,10 @@ foreach($user in $users) {
 * 2) On passe dans une boucle qui s'exécutera pour chaque User dans le fichier CSV.
 * 3) On vérifie que le user existe.
 * 4) Si il existe, on change les informations du User avec les informations contenue dans le fichier CSV.
+
+Pour lancer ce script : 
+
+```powershell .\modifyUsers.ps1 ./csv/modifyUsers.csv```
 
 # Automatisation : 
 
