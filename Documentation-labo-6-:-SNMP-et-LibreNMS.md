@@ -389,36 +389,22 @@ C'est un monitoring passif. L'appareil envoie un message suite à un évènement
 
 # Sources : 
 
-### 1) 
+1) https://www.cisco.com/c/en/us/support/switches/catalyst-2960-series-switches/series.html
 
-https://www.cisco.com/c/en/us/support/switches/catalyst-2960-series-switches/series.html
+2) https://docs.librenms.org/Installation/Install-LibreNMS/
 
-### 2) 
-
-https://docs.librenms.org/Installation/Install-LibreNMS/
-
-### 3) 
-
-https://microage.com/wp-content/uploads/2016/02/Cisco-Catalyst-2960-X-Series-Switches-Data-Sheet-1.pdf
+3) https://microage.com/wp-content/uploads/2016/02/Cisco-Catalyst-2960-X-Series-Switches-Data-Sheet-1.pdf
 
 
-### 4)
-
-MIB : https://fr.wikipedia.org/wiki/Management_information_base
+4) MIB : https://fr.wikipedia.org/wiki/Management_information_base
 
 
-### 5) 
-
-OID : https://www.dpstele.com/snmp/what-does-oid-network-elements.php
+5) OID : https://www.dpstele.com/snmp/what-does-oid-network-elements.php
 
 
-### 6) 
+6) SNMPv3 : https://waytolearnx.com/2017/12/difference-entre-snmp-v2-et-v3.html
 
-SNMPv3 : https://waytolearnx.com/2017/12/difference-entre-snmp-v2-et-v3.html
-
-### 7) 
-
-Community : 
+7) Community : 
 * https://www.paessler.com/whatisansnmpcommunitystring
 
 * https://www.dnsstuff.com/snmp-community-string#what-is-an-snmp-community-string
