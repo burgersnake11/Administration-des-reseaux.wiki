@@ -376,7 +376,7 @@ SNMPv2 est maintenant considérer comme obselète, remplacé par SNMPv3
 
 ● SNMP Traps : 
 
-
+C'est un monitoring passif. L'appareil envoie un message suite à un évènement à l'outil de monitoring. Il est utilisé pour des évènements spécifiques tel que des panne matériel, changement de status pour un équipement réseau (cable débranché par exemple)
 
 Sources : 
 
