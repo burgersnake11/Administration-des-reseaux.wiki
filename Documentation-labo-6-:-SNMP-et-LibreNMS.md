@@ -354,7 +354,10 @@ Nous avions laissé la timezone du site internet en UTC (par défaut), alors que
 
 ### Produisez une synthèse des concepts liés SNMP en particulier
 ● OID et MIB : 
+
 OID : SNMP IOD signifie Simple Network Management Protocol Identifier Object. Ceci permet d'identifier de manière unique les appareils et leur status
+
+
 MIB : Une MIB (management information base) est un ensemble d'informations structuré sur une entité réseau. Ces informations peuvent être récupérées, ou parfois modifiées, par un protocole comme SNMP.
 
 
