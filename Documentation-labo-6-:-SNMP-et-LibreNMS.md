@@ -350,10 +350,10 @@ Dans le fichier de configuration "/etc/httpd/conf.d/librenms.conf", nous avions 
 
 Nous avions laissé la timezone du site internet en UTC (par défaut), alors que MariaDB était en UTC +1. On a donc changé la timezone du site dans le fichier de configuration "/etc/php.ini" en ajoutant << timedatectl set-timezone "Europe/Brussels" >> dans le bracket "date".
  
-## Approfondissement
+# Approfondissement
 
 ### Produisez une synthèse des concepts liés SNMP en particulier
-● OID et MIB : 
+## ● OID et MIB : 
 
 OID : SNMP IOD signifie Simple Network Management Protocol Identifier Object. Ceci permet d'identifier de manière unique les appareils et leur status
 
@@ -361,10 +361,19 @@ OID : SNMP IOD signifie Simple Network Management Protocol Identifier Object. Ce
 MIB : Une MIB (management information base) est un ensemble d'informations structuré sur une entité réseau. Ces informations peuvent être récupérées, ou parfois modifiées, par un protocole comme SNMP.
 
 
-● Authentification et community : 
+## ● Authentification et community : 
 
+Une chaîne de caractères "community" SNMP est User ID/mot de passe qui autorise l'accès à un routeur, ou autre devices.
 
-● Les apports de SNMPv3 : 
+Il existe trois type de string community : 
+- Read-only : permet l'accès des données de type read-only
+- Read-write : permet l'accès et la modification des données
+- SNMP trap : permet l'utilisation de SNMP traps
+La chaîen de caractères "community" SNMP en'est utilisée que par les protocoles SNMPv1, SNMPv2. C'est devenu obsolète avec SNMPv3 car cette version de SNMP utilise une clé de cryptage.
+
+L'authentification sous SNMP a changé entre SNMPv1/v2 et SNMPv3. Initiallement, elle se faisait que sur base de la string community. C'est problématique car cela signifie qu'il n'y a pas de chiffrement lors de l'authentification. SNMPv3, quant à lui utilise une clé de cryptage ce qui rend le tout plus sécurisé. 
+
+## ● Les apports de SNMPv3 : 
 
 
 SNMPv3 apporte de la sécuritée en plus par rapport en SNMPv2. En effet, il y a eu des améliorations apportées au modèle de sécurité et de configuration à distance.
@@ -374,11 +383,11 @@ Nous avons de la cryptographie supplémentaire en SNMPv3. Il remplace le partage
 SNMPv2 est maintenant considérer comme obselète, remplacé par SNMPv3
 
 
-● SNMP Traps : 
+## ● SNMP Traps : 
 
 C'est un monitoring passif. L'appareil envoie un message suite à un évènement à l'outil de monitoring. Il est utilisé pour des évènements spécifiques tel que des panne matériel, changement de status pour un équipement réseau (cable débranché par exemple)
 
-Sources : 
+# Sources : 
 
 ### 1) 
 
@@ -407,5 +416,13 @@ OID : https://www.dpstele.com/snmp/what-does-oid-network-elements.php
 
 SNMPv3 : https://waytolearnx.com/2017/12/difference-entre-snmp-v2-et-v3.html
 
+### 7) 
 
+Community : 
+* https://www.paessler.com/whatisansnmpcommunitystring
 
+* https://www.dnsstuff.com/snmp-community-string#what-is-an-snmp-community-string
+
+Authentification : 
+
+* https://docs.vmware.com/fr/VMware-vSphere/7.0/com.vmware.vsphere.monitoring.doc/GUID-80F57452-2676-45B8-8FD9-3C8DA8A81E99.html
