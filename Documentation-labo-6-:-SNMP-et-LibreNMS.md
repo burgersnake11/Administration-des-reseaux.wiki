@@ -361,6 +361,16 @@ OID : SNMP IOD signifie Simple Network Management Protocol Identifier Object. Ce
 MIB : Une MIB (management information base) est un ensemble d'informations structuré sur une entité réseau. Ces informations peuvent être récupérées, ou parfois modifiées, par un protocole comme SNMP.
 
 
+● Authentification et community : 
+
+
+● Les apports de SNMPv3 : 
+
+
+● SNMP Traps : 
+
+
+
 Sources : 
 
 ### 1) 
@@ -374,6 +384,16 @@ https://docs.librenms.org/Installation/Install-LibreNMS/
 ### 3) 
 
 https://microage.com/wp-content/uploads/2016/02/Cisco-Catalyst-2960-X-Series-Switches-Data-Sheet-1.pdf
+
+
+### 4)
+
+MIB : https://fr.wikipedia.org/wiki/Management_information_base
+
+
+### 5) 
+
+OID : https://www.dpstele.com/snmp/what-does-oid-network-elements.php
 
 
 
