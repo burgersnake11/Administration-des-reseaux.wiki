@@ -367,6 +367,13 @@ MIB : Une MIB (management information base) est un ensemble d'informations struc
 ● Les apports de SNMPv3 : 
 
 
+SNMPv3 apporte de la sécuritée en plus par rapport en SNMPv2. En effet, il y a eu des améliorations apportées au modèle de sécurité et de configuration à distance.
+
+Nous avons de la cryptographie supplémentaire en SNMPv3. Il remplace le partage des mots de passe en texte clair.
+
+SNMPv2 est maintenant considérer comme obselète, remplacé par SNMPv3
+
+
 ● SNMP Traps : 
 
 
@@ -394,6 +401,11 @@ MIB : https://fr.wikipedia.org/wiki/Management_information_base
 ### 5) 
 
 OID : https://www.dpstele.com/snmp/what-does-oid-network-elements.php
+
+
+### 6) 
+
+SNMPv3 : https://waytolearnx.com/2017/12/difference-entre-snmp-v2-et-v3.html
 
 
 
