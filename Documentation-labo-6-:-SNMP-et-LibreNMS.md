@@ -355,7 +355,7 @@ Nous avions laissé la timezone du site internet en UTC (par défaut), alors que
 ### Produisez une synthèse des concepts liés SNMP en particulier
 ## ● OID et MIB : 
 
-OID : SNMP IOD signifie Simple Network Management Protocol Identifier Object. Ceci permet d'identifier de manière unique les appareils et leur status
+OID (Object Identifier) fait partie de la MIB, cela désigne une adresse servant à différencier les devices dans la MIB. Chaque OID est différent et réfère à une seule caractéristique
 
 
 MIB : Une MIB (management information base) est un ensemble d'informations structuré sur une entité réseau. Ces informations peuvent être récupérées, ou parfois modifiées, par un protocole comme SNMP.
@@ -371,21 +371,21 @@ Il existe trois type de string community :
 - SNMP trap : permet l'utilisation de SNMP traps
 La chaîen de caractères "community" SNMP en'est utilisée que par les protocoles SNMPv1, SNMPv2. C'est devenu obsolète avec SNMPv3 car cette version de SNMP utilise une clé de cryptage.
 
-L'authentification sous SNMP a changé entre SNMPv1/v2 et SNMPv3. Initiallement, elle se faisait que sur base de la string community. C'est problématique car cela signifie qu'il n'y a pas de chiffrement lors de l'authentification. SNMPv3, quant à lui utilise une clé de cryptage ce qui rend le tout plus sécurisé. 
+L'authentification sous SNMP a changé entre SNMPv1/v2 et SNMPv3. Initialement, elle se faisait que sur base de la string community. C'est problématique car cela signifie qu'il n'y a pas de chiffrement lors de l'authentification. SNMPv3, quant à lui utilise une clé de cryptage ce qui rend le tout plus sécurisé. 
 
 ## ● Les apports de SNMPv3 : 
 
 
-SNMPv3 apporte de la sécuritée en plus par rapport en SNMPv2. En effet, il y a eu des améliorations apportées au modèle de sécurité et de configuration à distance.
+SNMPv3 apporte de la sécurité en plus par rapport en SNMPv2. En effet, il y a eu des améliorations apportées au modèle de sécurité et de configuration à distance.
 
 Nous avons de la cryptographie supplémentaire en SNMPv3. Il remplace le partage des mots de passe en texte clair.
 
-SNMPv2 est maintenant considérer comme obselète, remplacé par SNMPv3
+SNMPv2 est maintenant considérer comme obsolète, remplacé par SNMPv3
 
 
 ## ● SNMP Traps : 
 
-C'est un monitoring passif. L'appareil envoie un message suite à un évènement à l'outil de monitoring. Il est utilisé pour des évènements spécifiques tel que des panne matériel, changement de status pour un équipement réseau (cable débranché par exemple)
+C'est un monitoring passif. L'appareil envoie un message suite à un évènement à l'outil de monitoring. Il est utilisé pour des évènements spécifiques tel que des panne matériel, changement de statu pour un équipement réseau (câble débranché par exemple)
 
 # Sources : 
 
