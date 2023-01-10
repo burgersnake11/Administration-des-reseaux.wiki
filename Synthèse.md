@@ -40,4 +40,4 @@ OID (Object identifier) : id pointant vers une caractéristique d’un device
 
 SNMP trap : notifie en cas de problème
 
-LUN ID : 
+LUN ID :  le numéro d'unité logique d'un équipement SCSI
