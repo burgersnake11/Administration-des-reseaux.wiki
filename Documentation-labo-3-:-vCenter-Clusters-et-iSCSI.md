@@ -185,6 +185,7 @@ Ce protocole fonctionne en transportant des commandes SCSI sur le réseau IP. C'
 
 Il existe plusieurs solutions afin de sécuriser le transfert de données avec le protocole iSCSI. On peut exiger l'authentification de l'hôte/initiateur par le périphérique iSCSI/cible a chaque fois qu'il veut accéder aux données. Le protocole CHAP (Challenge Handshake Authentication Protocol) peut aussi être activé. CHAP permet l'authentification d'un périphérique au près d'un autre sans échange de mot de passe en clair sur le réseau.
 
+LUN ID : le numéro d'unité logique d'un équipement SCSI
 # Bibliographie
 
 1. 
